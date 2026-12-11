@@ -85,6 +85,10 @@ a{color:inherit}
 .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:var(--ico-ink);box-shadow:0 4px 12px rgba(46,125,50,.3)}
 .ico svg{width:24px;height:24px}
 .tag{font-size:.75rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.5px}
+.beta{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:#fde7c2;color:#6b3d00;border:1px solid #e9b765;vertical-align:1px}
+.card p.beta-note{margin:-8px 0 18px;flex:0;font-size:.9rem;color:#8a4b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .beta{background:#4a3510;color:#ffd89a;border-color:#8a6420}:root:not([data-theme="light"]) .card p.beta-note{color:#ffcf85}}
+:root[data-theme="dark"] .beta{background:#4a3510;color:#ffd89a;border-color:#8a6420}:root[data-theme="dark"] .card p.beta-note{color:#ffcf85}
 .card h2{font-size:1.18rem;margin:2px 0 0;line-height:1.25}
 .card p{margin:0 0 18px;color:var(--muted);font-size:.95rem;flex:1}
 .go{font-weight:700;font-size:.95rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -192,7 +196,16 @@ const TOOLS = [
     va:{ name:"miniDEBA · Detecció de barreres", desc:"Versió reduïda del DEBA (45 preguntes), pensada per a mòbil. PDF de dos pàgines com a màxim." } },
   { url:"https://mesures.orienteca.es/", cat:"medidas",
     es:{ name:"Medidas de nivel II y III", desc:"Diseña las medidas de respuesta educativa para la inclusión de nivel II y III (ITACA 3). Descarga el Excel de registro y un PDF." },
-    va:{ name:"Mesures de nivell II i III", desc:"Dissenya les mesures de resposta educativa per a la inclusió de nivell II i III (ITACA 3). Descarrega l'Excel de registre i un PDF." } }
+    va:{ name:"Mesures de nivell II i III", desc:"Dissenya les mesures de resposta educativa per a la inclusió de nivell II i III (ITACA 3). Descarrega l'Excel de registre i un PDF." } },
+  { url:"https://progper.orienteca.es/", cat:"medidas",
+    es:{ name:"Programas personalizados", desc:"Borrador de programas personalizados de nivel IV para adjuntar al PAP, con banco de objetivos por ciclo y sugerencias según el perfil del alumnado. Descarga en Word." },
+    va:{ name:"Programes personalitzats", desc:"Esborrany de programes personalitzats de nivell IV per a adjuntar al PAP, amb banc d'objectius per cicle i suggeriments segons el perfil de l'alumnat. Descàrrega en Word." } },
+  { url:"https://sambori.pedro-lledo.workers.dev/", cat:"materiales",
+    es:{ name:"Sambori · Actividades interactivas", desc:"Actividades interactivas libres y accesibles para el aula, creadas con tu propia IA. Biblioteca de actividades compartidas con licencias Creative Commons." },
+    va:{ name:"Sambori · Activitats interactives", desc:"Activitats interactives lliures i accessibles per a l'aula, creades amb la teua pròpia IA. Biblioteca d'activitats compartides amb llicències Creative Commons." } },
+  { url:"https://adapta.orienteca.es/", cat:"materiales", beta:true,
+    es:{ name:"Adapta · Materiales con DUA", desc:"Genera un prompt para que tu herramienta de IA adapte una actividad, una situación de aprendizaje o una prueba con DUA y las medidas de respuesta educativa para la inclusión." },
+    va:{ name:"Adapta · Materials amb DUA", desc:"Genera un prompt perquè la teua eina d'IA adapte una activitat, una situació d'aprenentatge o una prova amb DUA i les mesures de resposta educativa per a la inclusió." } }
 ];
 
 /* Categorías: nombre es/va e icono (trazo SVG 24×24) */
@@ -201,16 +214,19 @@ const CATS = {
   barreras:{es:"Barreras y facilitadores",va:"Barreres i facilitadors",
     icon:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
   medidas:{es:"Medidas de inclusión",va:"Mesures d'inclusió",
-    icon:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4M9 7h6"/>'}
+    icon:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4M9 7h6"/>'},
+  materiales:{es:"Materiales y actividades",va:"Materials i activitats",
+    icon:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/>'}
 };
 
 const T = {
   es:{ title:"Biblioteca de recursos y utilidades para la orientación y la inclusión educativa",
     intro:"Herramientas prácticas para orientadores, docentes y equipos de apoyo. Gratuitas, sin registro y pensadas para el contexto educativo valenciano.",
     search:"Buscar herramienta…", open:"Abrir herramienta →", none:"No hay herramientas que coincidan.",
+    beta:"Beta", betaNote:"En pruebas: algunas funciones todavía pueden fallar.",
     i1t:"Privadas por diseño", i1p:"Los datos del alumnado se quedan en tu dispositivo. Nada se envía a ningún servidor.",
     i2t:"Sin instalar nada", i2p:"Funcionan en el navegador, en ordenador o móvil, y sin conexión una vez cargadas.",
-    i3t:"Bilingües", i3p:"Cada herramienta se puede usar en castellano o en valenciano.",
+    i3t:"Bilingües", i3p:"La mayoría de las herramientas se pueden usar en castellano o en valenciano.",
     foot1:"Herramientas creadas con ayuda de la IA. Los documentos que generan contienen datos personales de alumnado: custódialos conforme al RGPD y la LOPDGDD. Recursos no oficiales.",
     lic:"Licencia",
     fTitle:"Tipografía accesible: Atkinson Hyperlegible",
@@ -226,9 +242,10 @@ const T = {
   va:{ title:"Biblioteca de recursos i utilitats per a l'orientació i la inclusió educativa",
     intro:"Eines pràctiques per a orientadors, docents i equips de suport. Gratuïtes, sense registre i pensades per al context educatiu valencià.",
     search:"Cerca una eina…", open:"Obri l'eina →", none:"No hi ha eines que coincidisquen.",
+    beta:"Beta", betaNote:"En proves: algunes funcions encara poden fallar.",
     i1t:"Privades per disseny", i1p:"Les dades de l'alumnat es queden al teu dispositiu. No s'envia res a cap servidor.",
     i2t:"Sense instal·lar res", i2p:"Funcionen al navegador, en ordinador o mòbil, i sense connexió una vegada carregades.",
-    i3t:"Bilingües", i3p:"Cada eina es pot usar en castellà o en valencià.",
+    i3t:"Bilingües", i3p:"La majoria de les eines es poden usar en castellà o en valencià.",
     foot1:"Eines creades amb ajuda de la IA. Els documents que generen contenen dades personals d'alumnat: custodia'ls conforme al RGPD i la LOPDGDD. Recursos no oficials.",
     lic:"Llicència",
     fTitle:"Tipografia accessible: Atkinson Hyperlegible",
@@ -274,7 +291,7 @@ function render(){
   const q = norm($("#q").value.trim());
   const list = TOOLS.filter(x => (cat==="all"||x.cat===cat) && (!q || norm(x[lang].name+" "+x[lang].desc).includes(q)));
   $("#grid").innerHTML = list.length ? list.map(x =>
-    `<a class="card" href="${esc(x.url)}" rel="noopener"><div class="head">${icon(x.cat)}<div><span class="tag">${esc(CATS[x.cat][lang])}</span><h2>${esc(x[lang].name)}</h2></div></div><p>${esc(x[lang].desc)}</p><span class="go">${esc(t.open)}</span></a>`).join("")
+    `<a class="card" href="${esc(x.url)}" rel="noopener"><div class="head">${icon(x.cat)}<div><span class="tag">${esc(CATS[x.cat][lang])}</span>${x.beta?`<span class="beta">${esc(t.beta)}</span>`:""}<h2>${esc(x[lang].name)}</h2></div></div><p>${esc(x[lang].desc)}</p>${x.beta?`<p class="beta-note">${esc(t.betaNote)}</p>`:""}<span class="go">${esc(t.open)}</span></a>`).join("")
     : `<p class="empty">${esc(t.none)}</p>`;
 }
 document.querySelector(".lang").addEventListener("click", e => {
